@@ -1,11 +1,12 @@
 # KH2FM Battle Timer
 
-PC版 KINGDOM HEARTS HD 1.5+2.5 ReMIX（KH2FM）の勝利ボーナスつき強制戦闘162件に、
-ゲーム内純正UIの**経過時間カウントアップタイマー**を追加するmodです。
+Steam版 KINGDOM HEARTS HD 1.5+2.5 ReMIX（KH2FM）の強制戦闘162件
+（ボス戦・イベント雑魚戦）に、ゲーム内純正UIの**経過時間カウントアップタイマー**を
+追加するmodです。
 英語版・日本語版の両対応。
 
 An OpenKH mod that adds an **in-game count-up battle timer** to 162 forced
-battles (bosses and forced mob fights) in KH2FM on PC, for RTA practice.
+battles (bosses and forced mob fights) in KH2FM on Steam, for RTA practice.
 Works with both the English and Japanese game versions.
 
 ## プレビュー / Preview

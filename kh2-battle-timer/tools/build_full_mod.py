@@ -165,7 +165,7 @@ def main():
 
     lines = ["title: KH2FM Battle Timer",
              "description: In-game count-up battle timer for RTA practice "
-             "(forced battles with victory bonuses). EN/JP.",
+             "(bosses and forced battles). EN/JP.",
              "assets:"]
     for a in assets:
         lines += [f"  - name: {a}", "    method: copy", "    source:", f"      - name: {a}"]

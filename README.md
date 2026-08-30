@@ -5,4 +5,4 @@ Practice tools for KINGDOM HEARTS speedrunning.
 
 | ツール / Tool | 説明 / Description |
 |---|---|
-| [kh2-battle-timer](kh2-battle-timer/) | KH2FM (PC) の強制戦闘にゲーム内カウントアップタイマーを表示するmod / In-game count-up battle timer mod for KH2FM (PC) |
+| [kh2-battle-timer](kh2-battle-timer/) | KH2FM (Steam) の強制戦闘にゲーム内カウントアップタイマーを表示するmod / In-game count-up battle timer mod for KH2FM (Steam) |

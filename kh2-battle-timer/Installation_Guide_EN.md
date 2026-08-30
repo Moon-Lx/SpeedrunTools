@@ -2,8 +2,8 @@
 
 A practice mod for the Steam version of KINGDOM HEARTS HD 1.5+2.5 ReMIX (KH2FM)
 that adds an **elapsed-time battle timer** for RTA practice. The game's own
-native timer UI appears automatically in forced battles that award victory
-bonuses (boss fights and forced mob fights).
+native timer UI appears automatically in 162 forced battles (boss fights and
+forced mob fights).
 
 ---
 
