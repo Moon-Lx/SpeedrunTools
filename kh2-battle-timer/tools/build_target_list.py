@@ -143,7 +143,6 @@ def episode(world, nm, is_stt):
         "TT05_MS403": "ロクサス編", "TT05_MS404": "ロクサス編", "TT05_MS405": "ロクサス編",
         "TT20_AXEL": "ロクサス編", "TT10_WORK_MIRROR": "ロクサス編",
         "TT14_MS001": "3回目", "TT40_MS002": "3回目", "TT40_MS003": "3回目",
-        "TT10_WORK_TIMBER": "―", "TT12_WORK_BOX": "―",
         "BB08_GIMMICK": "―", "BB12_GIMMICK": "―", "A_SCT_GIMMICK": "―",
     }
     if nm in EP:
@@ -155,17 +154,17 @@ def episode(world, nm, is_stt):
     if world in ("wm", "zz", "es") or nm.startswith(("TEST_", "HE_COL", "ZZ36_"))             or nm in ("WORLDMAP", "RESULT") or "YASUI" in nm:
         return "―"
     if re.search(r"SKATE|WORK_|BAGGAGE|LETTER|PERFORM|CLEAN|POSTER|WORM", nm):
-        return "ロクサス編" if nm.startswith(("TT06", "TT07")) else "―"
+        return "ロクサス編" if world == "tt" else "―"
     if world == "lm" or world == "po":
         m = re.search(r"MS(\d)\d\d", nm)
         return f"エピソード{m.group(1)}" if m else "―"
     m = re.search(r"MS(\d)\d\d", nm)
     if not m:
-        return "―"
+        return "ロクサス編" if world == "tt" else "―"
     d = m.group(1)
     if world == "tt":
         return {"6": "2回目", "7": "1回目", "3": "2回目", "8": "3回目",
-                "0": "3回目", "1": "ロクサス編", "2": "ロクサス編"}.get(d, "―")
+                "0": "3回目", "1": "ロクサス編", "2": "ロクサス編"}.get(d, "ロクサス編")
     if world == "hb":
         return {"1": "1回目", "4": "2回目", "5": "1000体戦",
                 "6": "クリア後(セフィロス)", "9": "2回目"}.get(d, "―")
