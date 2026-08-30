@@ -1,6 +1,6 @@
 # KH2FM Battle Timer Mod (kh2-battle-timer) — Installation Guide
 
-A practice mod for the PC version of KINGDOM HEARTS HD 1.5+2.5 ReMIX (KH2FM)
+A practice mod for the Steam version of KINGDOM HEARTS HD 1.5+2.5 ReMIX (KH2FM)
 that adds an **elapsed-time battle timer** for RTA practice. The game's own
 native timer UI appears automatically in forced battles that award victory
 bonuses (boss fights and forced mob fights).
@@ -37,14 +37,12 @@ bonuses (boss fights and forced mob fights).
 
 | Item | Where to get it |
 |---|---|
-| KINGDOM HEARTS HD 1.5+2.5 ReMIX (PC) | Steam / Epic Games Store |
+| KINGDOM HEARTS HD 1.5+2.5 ReMIX (Steam) | Steam |
 | OpenKH Mods Manager (includes panacea) | `openkh.zip` from https://github.com/OpenKH/OpenKh/releases |
 | This mod | `kh2-battle-timer.zip` |
 
 - Mods load through **panacea** (a file-redirection loader).
   **No game files are modified**; disabling the mod restores everything.
-- Verified on the Steam English release (as of August 2026). The Japanese and
-  Epic versions use the same mechanism but are untested.
 
 ---
 
@@ -61,8 +59,8 @@ bonuses (boss fights and forced mob fights).
 - Change "Game edition" to **PC Release** (default is OpenKH Game Engine)
 - "Japanese version or Global version" → **Global** for the English release
   (Japanese for the JP release)
-- "Select the launcher" → **Steam** (the default is Epic Games Store — Epic
-  users keep it)
+- "Select the launcher" → change it to **Steam** (the default is a different
+  launcher, so be sure to switch)
 - Press **Detect Installations** and confirm the 1.5+2.5 folder field is
   filled (set it manually if not)
 - The 2.8 field may stay empty → **Next**
@@ -146,7 +144,7 @@ following arrangement:
 2. When **KH2FM Battle Timer** appears in the mod list, enable its checkbox
 3. Run **Mod Loader → Build** (this can take a few minutes — the mod contains
    many files)
-4. Launch the game normally (from Steam/Epic)
+4. Launch the game normally (from Steam)
 5. Enter any covered battle — if the timer appears at the top-left, you're done
 
 ### 3-4. Using it with the Japanese version
