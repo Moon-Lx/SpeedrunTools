@@ -90,8 +90,9 @@ def objective(world, mid):
                 except Exception:
                     pass
         _MSGCACHE[world] = m
-    t = _MSGCACHE[world].get(mid, "")
-    return " ".join(str(t).split())
+    t = " ".join(str(_MSGCACHE[world].get(mid, "")).split())
+    t = t.replace("{icon:223}", "△")
+    return re.sub(r"\{icon:\d+\}", "(ボタン)", t)
 
 
 def widgets_of(name):
@@ -285,6 +286,8 @@ def main():
                         mobs_s.append("(マップ全体)")
                 top = sorted(mo.items(), key=lambda kv: -kv[1])[:3]
                 mobs_s += [f"{k}x{v}" for k, v in top]
+            if reason == "デバッグ/システム":
+                continue
             if judge == "除外" and reason == "勝利ボーナス無し" and bosses:
                 judge, reason = "要判断", "ボーナス無しだがボス出現: " + "、".join(bosses[:2])
             rows.append({"ワールド": WORLD.get(world, world),
