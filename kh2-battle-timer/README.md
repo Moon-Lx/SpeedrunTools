@@ -8,6 +8,13 @@ An OpenKH mod that adds an **in-game count-up battle timer** to 162 forced
 battles (bosses and forced mob fights) in KH2FM on PC, for RTA practice.
 Works with both the English and Japanese game versions.
 
+## プレビュー / Preview
+
+| | | |
+|---|---|---|
+| ![Lingering Will](images/preview-lingering-will.jpg) | ![Roxas](images/preview-roxas.jpg) | ![Data recovery](images/preview-mansion-gate.jpg) |
+| 留まりし思念戦 / Lingering Will | ロクサス編 / Roxas prologue | データ回収戦 / Data recovery fight |
+
 ## ダウンロード / Download
 
 `kh2-battle-timer.zip` は **[Releases](https://github.com/Moon-Lx/SpeedrunTools/releases)** から入手してください。
