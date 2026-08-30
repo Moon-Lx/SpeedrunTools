@@ -12,8 +12,8 @@ Works with both the English and Japanese game versions.
 
 | | | |
 |---|---|---|
-| ![Lingering Will](images/preview-lingering-will.jpg) | ![Roxas](images/preview-roxas.jpg) | ![Data recovery](images/preview-mansion-gate.jpg) |
-| 留まりし思念戦 / Lingering Will | ロクサス編 / Roxas prologue | データ回収戦 / Data recovery fight |
+| ![Lingering Will](images/preview-lingering-will.jpg) | ![Roxas](images/preview-roxas.jpg) | ![Data Vexen](images/preview-data-vexen.jpg) |
+| 留まりし思念戦 / Lingering Will | ロクサス編 / Roxas prologue | データ・ヴィクセン戦 / Data Vexen |
 
 ## ダウンロード / Download
 
