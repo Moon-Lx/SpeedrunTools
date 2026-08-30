@@ -10,8 +10,8 @@ Works with both the English and Japanese game versions.
 
 ## ダウンロード / Download
 
-`kh2-battle-timer.zip` は **[Releases](../../releases)** から入手してください。
-Get `kh2-battle-timer.zip` from the **[Releases](../../releases)** page.
+`kh2-battle-timer.zip` は **[Releases](https://github.com/Moon-Lx/SpeedrunTools/releases)** から入手してください。
+Get `kh2-battle-timer.zip` from the **[Releases](https://github.com/Moon-Lx/SpeedrunTools/releases)** page.
 
 ## ドキュメント / Documentation
 
