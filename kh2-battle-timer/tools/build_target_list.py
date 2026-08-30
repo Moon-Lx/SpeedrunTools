@@ -127,21 +127,48 @@ def widgets_of(name):
 def episode(world, nm, is_stt):
     if is_stt:
         return "ロクサス編"
+    EP = {
+        "AL09_GIMMICK": "1回目", "AL13_TRAP": "1回目", "AL13_TRAP_FREE": "1回目",
+        "AL13_TRAP_FREE2": "1回目",
+        "AL14_MS_K": "2回目", "AL14_MS_L": "2回目", "AL14_MS_M": "2回目",
+        "AL14_MS_O": "2回目", "AL14_MS_P": "2回目", "AL14_MS_S": "2回目",
+        "CA09_MEDAL": "2回目", "CA10_MEDAL": "2回目", "CA12_MEDAL": "2回目",
+        "CA13_MEDAL": "1回目", "CA14_MEDAL": "2回目", "CA15_MEDAL": "2回目",
+        "SHIP_BATTLE": "2回目",
+        "HB09_MS901": "2回目", "HB13_MS902": "2回目",
+        "TT03_MS400": "2回目", "TT04_MS500": "2回目", "TT04_MS901": "1回目",
+        "TT04_MS00": "ロクサス編", "TT04_MS01": "ロクサス編", "TT04_MS02": "ロクサス編",
+        "TT05_AXEL": "ロクサス編", "TT05_MS401": "ロクサス編", "TT05_MS402": "ロクサス編",
+        "TT05_MS403": "ロクサス編", "TT05_MS404": "ロクサス編", "TT05_MS405": "ロクサス編",
+        "TT20_AXEL": "ロクサス編", "TT10_WORK_MIRROR": "ロクサス編",
+        "TT14_MS001": "3回目", "TT40_MS002": "3回目", "TT40_MS003": "3回目",
+        "TT10_WORK_TIMBER": "―", "TT12_WORK_BOX": "―",
+        "BB08_GIMMICK": "―", "BB12_GIMMICK": "―", "A_SCT_GIMMICK": "―",
+    }
+    if nm in EP:
+        return EP[nm]
+    if "KINOKO" in nm:
+        return "クリア後/FM追加"
     if "FM_" in nm or "CONFINE" in nm:
         return "クリア後/FM追加"
+    if world in ("wm", "zz", "es") or nm.startswith(("TEST_", "HE_COL", "ZZ36_"))             or nm in ("WORLDMAP", "RESULT") or "YASUI" in nm:
+        return "―"
+    if re.search(r"SKATE|WORK_|BAGGAGE|LETTER|PERFORM|CLEAN|POSTER|WORM", nm):
+        return "ロクサス編" if nm.startswith(("TT06", "TT07")) else "―"
+    if world == "lm" or world == "po":
+        m = re.search(r"MS(\d)\d\d", nm)
+        return f"エピソード{m.group(1)}" if m else "―"
     m = re.search(r"MS(\d)\d\d", nm)
     if not m:
-        return "?"
+        return "―"
     d = m.group(1)
     if world == "tt":
-        return {"6": "1回目", "7": "1回目", "3": "2回目", "8": "3回目",
-                "0": "3回目?", "1": "ロクサス編", "2": "ロクサス編"}.get(d, "?")
+        return {"6": "2回目", "7": "1回目", "3": "2回目", "8": "3回目",
+                "0": "3回目", "1": "ロクサス編", "2": "ロクサス編"}.get(d, "―")
     if world == "hb":
         return {"1": "1回目", "4": "2回目", "5": "1000体戦",
-                "6": "クリア後(セフィロス)", "9": "2回目?"}.get(d, "?")
-    if world == "po":
-        return f"エピソード{d}"
-    return {"1": "1回目", "2": "2回目", "3": "3回目?", "5": "特殊"}.get(d, "?")
+                "6": "クリア後(セフィロス)", "9": "2回目"}.get(d, "―")
+    return {"1": "1回目", "2": "2回目", "3": "3回目", "5": "特殊"}.get(d, "―")
 
 
 def main():
@@ -261,14 +288,14 @@ def main():
             if judge == "除外" and reason == "勝利ボーナス無し" and bosses:
                 judge, reason = "要判断", "ボーナス無しだがボス出現: " + "、".join(bosses[:2])
             rows.append({"ワールド": WORLD.get(world, world),
-                         "エピソード(推定)": episode(world, nm, is_stt),
+                         "エピソード": episode(world, nm, is_stt),
                          "マップ名": " / ".join(mapnames), "ミッション": nm,
                          "ミッション目標(ゲーム内文)": goal,
                          "出現ボス": "、".join(bosses), "主な雑魚": "、".join(mobs_s[:4]),
                          "内部ID": f"{b1}/{b2}/{b3}", "ウィジェット": wtxt,
                          "判定": judge, "理由": reason})
 
-    out = pathlib.Path(__file__).resolve().parent / "対象戦闘リスト草案.csv"
+    out = pathlib.Path(__file__).resolve().parent / "対象戦闘リスト.csv"
     with out.open("w", newline="", encoding="utf-8-sig") as fp:
         w = csv.DictWriter(fp, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -277,7 +304,7 @@ def main():
     for r in rows:
         if r["ミッション"] in ("BB05_MS104A", "HB01_MS601", "DC07_FM_NAZO",
                                "EH14_MS103", "TT02_MS201", "WI01_MS101"):
-            print(r["ミッション"], "|", r["エピソード(推定)"], "|", r["マップ名"],
+            print(r["ミッション"], "|", r["エピソード"], "|", r["マップ名"],
                   "|", r["出現ボス"], "|", r["主な雑魚"][:44])
 
 

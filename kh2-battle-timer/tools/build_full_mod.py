@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """戦闘タイマーmod 量産ジェネレータ(EN/JP両対応)。
 
-対象戦闘リスト草案.csv の判定が「対象*」の全ミッションに対し、
+対象戦闘リスト.csv の判定が「対象*」の全ミッションに対し、
   * type-2ヘッダへタイマーレコード (kind4, カウントアップ, 5999秒, spr=ti_h)
   * HE08_MS107のti_hペア(標準タイマースキン)を末尾に追加
   * リマスターHD画像 ({US|JP}_<名前>_bar{既存type24数}.png) を同梱
@@ -148,7 +148,7 @@ def gen_lang(cfg, targets, assets):
 
 
 def main():
-    with open(HERE / "対象戦闘リスト草案.csv", encoding="utf-8-sig") as f:
+    with open(HERE / "対象戦闘リスト.csv", encoding="utf-8-sig") as f:
         targets = [r["ミッション"] for r in csv.DictReader(f) if r["判定"].startswith("対象")]
     print(f"対象 {len(targets)} 件")
 
